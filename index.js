@@ -688,6 +688,9 @@ function openModal(item) {
     $('#modal-title').textContent = item.dataset.title;
     $('#modal-desc').textContent = item.dataset.desc;
     $('#modal-github').href = item.dataset.github;
+    const live = $('#modal-live');
+    live.hidden = !item.dataset.live;
+    live.href = item.dataset.live || '#';
 
     $$('svg', modalImgBox).forEach(s => s.remove());
     modalImgBox.classList.toggle('light', !!$('.project-thumb.light', item));

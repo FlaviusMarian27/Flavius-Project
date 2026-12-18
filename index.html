@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=2026-11-17">
+    <link rel="stylesheet" href="style.css?v=2026-12-18">
 </head>
 
 <body>
@@ -904,7 +904,8 @@
                      data-image="images/opt/flavnetstack.webp"
                      data-tags="Astro, TypeScript, Tailwind CSS, GSAP, GitHub Pages, GitHub Actions, OSI model"
                      data-github="https://github.com/FlaviusMarian27/FlavNetStack"
-                     data-desc="An interactive guide to networking theory on the OSI model, written in Romanian. You scroll down through the stack, from Application (layer 7) to Physical (layer 1), the same way data travels before it reaches the wire. Each of the 7 layers is a full-screen section with its own color, its components and protocols (DNS, TCP, IPv4, subnetting, VLAN, ARP, UTP and more) and an encapsulation animation: headers are added as you scroll down and removed as you scroll up. Built with Astro, Tailwind CSS, GSAP and TypeScript, and deployed to GitHub Pages by GitHub Actions on every push. Live at flaviusmarian27.github.io/FlavNetStack. Planned next: a page for every protocol and component, theory and labs (GNS3, Packet Tracer, Wireshark) for each layer, and an OSI vs TCP/IP comparison.">
+                     data-live="https://flaviusmarian27.github.io/FlavNetStack/"
+                     data-desc="An interactive guide to networking theory on the OSI model, written in Romanian. You scroll down through the stack, from Application (layer 7) to Physical (layer 1), the same way data travels before it reaches the wire. Each of the 7 layers is a full-screen section with its own color, its components and protocols (DNS, TCP, IPv4, subnetting, VLAN, ARP, UTP and more) and an encapsulation animation: headers are added as you scroll down and removed as you scroll up. Built with Astro, Tailwind CSS, GSAP and TypeScript, and deployed to GitHub Pages by GitHub Actions on every push. Planned next: a page for every protocol and component, theory and labs (GNS3, Packet Tracer, Wireshark) for each layer, and an OSI vs TCP/IP comparison.">
                 <button class="project-hit" aria-label="Open details: FlavNetStack"></button>
                 <div class="project-thumb"><img src="images/opt/flavnetstack.webp" alt="" loading="lazy"></div>
                 <div class="project-body">
@@ -1240,9 +1241,15 @@
             <div id="modal-tags" class="chips"></div>
             <h3 id="modal-title"></h3>
             <p id="modal-desc"></p>
-            <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <i class="fa-brands fa-github"></i> View on GitHub
-            </a>
+            <div class="modal-actions">
+                <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+                <!-- apare doar la proiectele cu data-live="https://..." -->
+                <a id="modal-live" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" hidden>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live site
+                </a>
+            </div>
         </div>
     </div>
 </div>
@@ -1254,6 +1261,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="index.js?v=2026-12-18"></script>
+<script src="index.js?v=2026-12-18b"></script>
 </body>
 </html>

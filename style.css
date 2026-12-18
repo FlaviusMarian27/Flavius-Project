@@ -1315,6 +1315,8 @@ main {
 .modal-body { padding: 26px 28px 30px; }
 .modal-body h3 { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin: 14px 0 10px; }
 .modal-body p { color: var(--muted); margin-bottom: 24px; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.modal-actions [hidden] { display: none; }
 .modal-close {
     position: absolute; top: 14px; right: 14px;
     width: 40px; height: 40px;
