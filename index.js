@@ -773,11 +773,12 @@ $$('.copy').forEach(btn => btn.addEventListener('click', async () => {
 (function certs() {
     const DAY = 864e5;
 
-    // cele mai noi primele: ordonăm după data-issued, oricum ar fi scrise în HTML
+    // întâi cardurile cu data-pin, apoi cele mai noi (după data-issued), oricum ar fi scrise în HTML
     const certGrid = $('#cert-grid');
     if (certGrid) {
         const cards = $$('.cert', certGrid);
-        cards.sort((a, b) => (b.dataset.issued || '').localeCompare(a.dataset.issued || ''))
+        cards.sort((a, b) => ('pin' in b.dataset) - ('pin' in a.dataset)
+                || (b.dataset.issued || '').localeCompare(a.dataset.issued || ''))
              .forEach(c => certGrid.appendChild(c));
         filterGrid({
             section: $('#certifications'),

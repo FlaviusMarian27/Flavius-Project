@@ -493,6 +493,7 @@
             <button class="filter active" data-filter="all">All</button>
             <button class="filter" data-filter="security">Security</button>
             <button class="filter" data-filter="networking">Networking</button>
+            <button class="filter" data-filter="ai">AI</button>
         </div>
 
         <!--
@@ -500,7 +501,7 @@
         Copiază blocul de mai jos în #cert-grid (oriunde: cardurile se ordonează
         automat după data-issued, cele mai noi primele). Completează tot ce e între [ ].
 
-        <article class="cert spotlight" data-cat="[security / networking]"
+        <article class="cert spotlight" data-cat="[security / networking / ai]"
                  data-issued="[AAAA-LL-ZZ]" data-expires="[AAAA-LL-ZZ]">
             <button class="cert-img" data-full="images/certs/[nume].webp" aria-label="View the [ABREVIERE] certificate full size">
                 <img src="images/certs/[nume].webp" alt="[Nume certificat] certificate - Flavius-Andrei Marian" loading="lazy" width="[lățime px]" height="[înălțime px]">
@@ -534,7 +535,7 @@
         </article>
 
         Note:
-        - data-cat: o categorie care există în filtre (security, networking). Pentru una nouă,
+        - data-cat: o categorie care există în filtre (security, networking, ai). Pentru una nouă,
           adaugă și butonul în .filters: <button class="filter" data-filter="[categorie]">[Nume]</button>
         - Fără dată de expirare: scoate data-expires, rândul „Expires” și tot blocul .cert-validity.
           În loc de „valid”, pune statusul: <span class="cert-status done">completed</span>
@@ -544,12 +545,37 @@
         - Poza: pune-o în images/certs/ ca .webp, cu numele = abrevierea cu litere mici (ex. ofsa.webp);
           width/height = dimensiunile ei reale. PNG-ul original nu intră în repo.
         - Numărul de pe filtre și butonul „Show all” se actualizează singure.
+        - data-pin pe <article> ține cardul primul, indiferent de dată (acum: ONSA).
         ==================================================================
         -->
         <div class="cert-grid" id="cert-grid">
 
-            <!-- ONSA -->
-            <article class="cert spotlight" data-cat="security networking"
+            <!-- Claude Academy: AI Fluency (badge de absolvire, fără expirare) -->
+            <article class="cert spotlight" data-cat="ai" data-issued="2026-12-18">
+                <button class="cert-img" data-full="images/certs/ai-fluency.webp" aria-label="View the AI Fluency badge full size">
+                    <img src="images/certs/ai-fluency.webp" alt="AI Fluency: Framework and foundations course completion badge - Flavius-Andrei" loading="lazy" width="1024" height="698">
+                    <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> View badge</span>
+                </button>
+                <div class="cert-body">
+                    <div class="cert-top">
+                        <span class="cert-issuer"><i class="fa-solid fa-graduation-cap"></i> Claude Academy</span>
+                        <span class="cert-status done">completed</span>
+                    </div>
+                    <h3>AI Fluency: Framework and foundations</h3>
+                    <p>Course completion badge from Claude Academy, Anthropic's learning platform.</p>
+                    <div class="chips"><span class="chip">AI Fluency</span></div>
+                    <dl class="cert-meta">
+                        <div><dt>Issued</dt><dd>Dec 2026</dd></div>
+                        <div><dt>Type</dt><dd>Course badge</dd></div>
+                    </dl>
+                    <a href="https://academy.claude.com/verify/29fa85baeb038a9826d186986cc1d577" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic cert-verify">
+                        <i class="fa-solid fa-circle-check"></i> Verify badge
+                    </a>
+                </div>
+            </article>
+
+            <!-- ONSA (data-pin = mereu primul) -->
+            <article class="cert spotlight" data-pin data-cat="security networking"
                      data-issued="2026-11-17" data-expires="2027-11-17">
                 <button class="cert-img" data-full="images/certs/onsa.webp" aria-label="View the ONSA certificate full size">
                     <img src="images/certs/onsa.webp" alt="OPSWAT Network Security Associate certificate - Flavius-Andrei Marian" loading="lazy" width="900" height="712">
@@ -1228,6 +1254,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="index.js?v=2026-11-12"></script>
+<script src="index.js?v=2026-12-18"></script>
 </body>
 </html>
